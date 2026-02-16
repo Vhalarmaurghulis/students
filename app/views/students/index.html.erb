@@ -1,0 +1,29 @@
+<div class="page-header">
+  <h1 class="page-header__title"><%= t("students.index.title") %></h1>
+  <%= link_to t("students.index.new_student"), new_student_path, class: "btn btn--primary" if authenticated? %>
+  <%= link_to t("sessions.login"), new_session_path, class: "btn btn--primary" unless authenticated? %>
+</div>
+
+<div class="card students-card">
+  <% if @students.any? %>
+    <ul class="students-list" id="students">
+      <% @students.each do |student| %>
+        <li class="students-list__item">
+          <%= link_to student_path(student), class: "students-list__link" do %>
+            <span class="students-list__name">
+              <%= student.first_name %>
+              <% if student.middle_name.present? %>
+                <%= student.middle_name %>
+              <% end %>
+              <%= student.last_name %>
+            </span>
+            <span class="students-list__age"><%= student.age %> <%= t("students.index.years") %></span>
+          <% end %>
+          <%= link_to t("students.index.edit"), edit_student_path(student), class: "students-list__action" %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="empty-state"><%= t("students.index.empty") %> <%= link_to t("students.index.add_first"), new_student_path, class: "empty-state__link" %>.</p>
+  <% end %>
+</div>

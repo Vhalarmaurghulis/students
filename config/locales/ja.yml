@@ -1,0 +1,44 @@
+ja:
+  students:
+    index:
+      title: "生徒"
+      new_student: "新規生徒"
+      edit: "編集"
+      years: "歳"
+      empty: "まだ生徒がいません。"
+      add_first: "最初の生徒を追加"
+    new:
+      title: "新規生徒"
+    edit:
+      title: "生徒を編集"
+    show:
+      profile_picture: "プロフィール写真"
+      years_old: "歳"
+      back: "戻る"
+      edit: "編集"
+      delete: "削除"
+      delete_confirm: "本当に削除しますか？"
+    form:
+      errors_prohibited:
+        one: "1件のエラーのため保存できませんでした："
+        other: "%{count}件のエラーのため保存できませんでした："
+      placeholder_first_name: "例：マリア"
+      placeholder_middle_name: "任意"
+      placeholder_last_name: "例：サントス"
+      placeholder_age: "例：18"
+      cancel: "キャンセル"
+
+  activerecord:
+    models:
+      student: "生徒"
+    attributes:
+      student:
+        first_name: "名"
+        middle_name: "ミドルネーム"
+        last_name: "姓"
+        age: "年齢"
+        description: "説明"
+        featured_image: "プロフィール画像"
+
+  sessions:
+    login: "ログイン"

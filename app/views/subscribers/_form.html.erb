@@ -1,0 +1,30 @@
+<%= form_with model: subscriber, url: subscriber.persisted? ? subscriber_path(subscriber) : student_subscribers_path(student), class: "form" do |form| %>
+  <% if form.object.errors.any? %>
+    <div class="form-errors">
+      <p class="form-errors__title"><%= t("subscribers.form.errors_prohibited", count: form.object.errors.count) %></p>
+      <ul class="form-errors__list">
+        <% form.object.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form__grid">
+    <div class="form-field">
+      <%= form.label :name, class: "form-field__label" %>
+      <%= form.text_field :name, class: "form-field__input", placeholder: t("subscribers.form.placeholder_name"), autofocus: true %>
+      <%= tag.span form.object.errors[:name].first, class: "form-field__error" if form.object.errors[:name].any? %>
+    </div>
+    <div class="form-field">
+      <%= form.label :email, class: "form-field__label" %>
+      <%= form.email_field :email, class: "form-field__input", placeholder: t("subscribers.form.placeholder_email") %>
+      <%= tag.span form.object.errors[:email].first, class: "form-field__error" if form.object.errors[:email].any? %>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <%= form.submit class: "btn btn--primary" %>
+    <%= link_to t("subscribers.form.cancel"), student_subscribers_path(student), class: "btn btn--ghost" %>
+  </div>
+<% end %>

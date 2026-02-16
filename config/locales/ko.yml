@@ -1,0 +1,44 @@
+ko:
+  students:
+    index:
+      title: "학생"
+      new_student: "새 학생"
+      edit: "수정"
+      years: "세"
+      empty: "아직 학생이 없습니다."
+      add_first: "첫 번째 추가"
+    new:
+      title: "새 학생"
+    edit:
+      title: "학생 수정"
+    show:
+      profile_picture: "프로필 사진"
+      years_old: "세"
+      back: "뒤로"
+      edit: "수정"
+      delete: "삭제"
+      delete_confirm: "정말 삭제하시겠습니까?"
+    form:
+      errors_prohibited:
+        one: "1개의 오류로 인해 저장할 수 없습니다:"
+        other: "%{count}개의 오류로 인해 저장할 수 없습니다:"
+      placeholder_first_name: "예: 마리아"
+      placeholder_middle_name: "선택 사항"
+      placeholder_last_name: "예: 산토스"
+      placeholder_age: "예: 18"
+      cancel: "취소"
+
+  activerecord:
+    models:
+      student: "학생"
+    attributes:
+      student:
+        first_name: "이름"
+        middle_name: "중간 이름"
+        last_name: "성"
+        age: "나이"
+        description: "설명"
+        featured_image: "대표 이미지"
+
+  sessions:
+    login: "로그인"

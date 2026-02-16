@@ -1,0 +1,56 @@
+<%= form_with model: student, class: "form" do |form| %>
+  <% if form.object.errors.any? %>
+    <div class="form-errors">
+      <p class="form-errors__title"><%= t("students.form.errors_prohibited", count: form.object.errors.count) %></p>
+      <ul class="form-errors__list">
+        <% form.object.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form__grid">
+    <div class="form-field">
+      <%= form.label :first_name, class: "form-field__label" %>
+      <%= form.text_field :first_name, class: "form-field__input", placeholder: t("students.form.placeholder_first_name"), autofocus: true %>
+      <%= tag.span form.object.errors[:first_name].first, class: "form-field__error" if form.object.errors[:first_name].any? %>
+    </div>
+    <div class="form-field">
+      <%= form.label :middle_name, class: "form-field__label" %>
+      <%= form.text_field :middle_name, class: "form-field__input", placeholder: t("students.form.placeholder_middle_name") %>
+    </div>
+    <div class="form-field">
+      <%= form.label :last_name, class: "form-field__label" %>
+      <%= form.text_field :last_name, class: "form-field__input", placeholder: t("students.form.placeholder_last_name") %>
+      <%= tag.span form.object.errors[:last_name].first, class: "form-field__error" if form.object.errors[:last_name].any? %>
+    </div>
+    <div class="form-field form-field--narrow">
+      <%= form.label :age, class: "form-field__label" %>
+      <%= form.text_field :age, class: "form-field__input", placeholder: t("students.form.placeholder_age"), type: "number", min: 1, max: 120 %>
+      <%= tag.span form.object.errors[:age].first, class: "form-field__error" if form.object.errors[:age].any? %>
+    </div>
+    <div class="form-field form-field--narrow">
+      <%= form.label :grade_level, class: "form-field__label" %>
+      <%= form.number_field :grade_level, class: "form-field__input", placeholder: t("students.form.placeholder_grade_level"), min: 1, max: 12 %>
+      <%= tag.span form.object.errors[:grade_level].first, class: "form-field__error" if form.object.errors[:grade_level].any? %>
+    </div>
+  </div>
+
+  <div class="form-field">
+    <%= form.label :description, class: "form-field__label", style: "display: block" %>
+    <%= form.rich_text_area :description, class: "form-field__input" %>
+    <%= tag.span form.object.errors[:description].first, class: "form-field__error" if form.object.errors[:description].any? %>
+  </div>
+
+  <div class="form-field">
+    <%= form.label :featured_image, class: "form-field__label", style: "display: block" %>
+    <%= form.file_field :featured_image, accept: "image/*", class: "form-field__input" %>
+    <%= tag.span form.object.errors[:featured_image].first, class: "form-field__error" if form.object.errors[:featured_image].any? %>
+  </div>
+
+  <div class="form-actions">
+    <%= form.submit class: "btn btn--primary" %>
+    <%= link_to t("students.form.cancel"), students_path, class: "btn btn--ghost" %>
+  </div>
+<% end %>

@@ -1,0 +1,44 @@
+nl:
+  students:
+    index:
+      title: "Studenten"
+      new_student: "Nieuwe student"
+      edit: "Bewerken"
+      years: "jaar"
+      empty: "Nog geen studenten."
+      add_first: "Voeg de eerste toe"
+    new:
+      title: "Nieuwe student"
+    edit:
+      title: "Student bewerken"
+    show:
+      profile_picture: "Profielafbeelding"
+      years_old: "jaar oud"
+      back: "Terug"
+      edit: "Bewerken"
+      delete: "Verwijderen"
+      delete_confirm: "Weet je het zeker?"
+    form:
+      errors_prohibited:
+        one: "1 fout verhinderde het opslaan van deze student:"
+        other: "%{count} fouten verhinderden het opslaan van deze student:"
+      placeholder_first_name: "bijv. Maria"
+      placeholder_middle_name: "Optioneel"
+      placeholder_last_name: "bijv. Santos"
+      placeholder_age: "bijv. 18"
+      cancel: "Annuleren"
+
+  activerecord:
+    models:
+      student: "Student"
+    attributes:
+      student:
+        first_name: "Voornaam"
+        middle_name: "Tweede naam"
+        last_name: "Achternaam"
+        age: "Leeftijd"
+        description: "Beschrijving"
+        featured_image: "Uitgelichte afbeelding"
+
+  sessions:
+    login: "Inloggen"

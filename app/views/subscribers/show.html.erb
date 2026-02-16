@@ -1,0 +1,16 @@
+<div class="show-card">
+  <div class="show-card__header">
+    <h1 class="show-card__title"><%= @subscriber.name.presence || @subscriber.email %></h1>
+    <p class="show-card__meta"><%= @subscriber.email %></p>
+  </div>
+
+  <p class="show-card__meta"><%= t("subscribers.show.student") %>: <%= link_to @subscriber.student.first_name, @subscriber.student %></p>
+
+  <div class="show-card__actions">
+    <%= link_to t("subscribers.show.back"), student_subscribers_path(@subscriber.student), class: "btn btn--ghost" %>
+    <% if authenticated? %>
+      <%= link_to t("subscribers.show.edit"), edit_subscriber_path(@subscriber), class: "btn btn--primary" %>
+      <%= button_to t("subscribers.show.delete"), @subscriber, method: :delete, data: { turbo_confirm: t("subscribers.show.delete_confirm") }, class: "btn btn--danger" %>
+    <% end %>
+  </div>
+</div>

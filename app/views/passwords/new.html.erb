@@ -1,0 +1,22 @@
+<div class="form-card">
+  <h1 class="form-card__title">Forgot your password?</h1>
+  <p class="form-card__subtitle">Enter your email and we’ll send you a link to reset your password.</p>
+
+  <% if flash[:alert].present? %>
+    <div class="form-errors">
+      <p class="form-errors__title"><%= flash[:alert] %></p>
+    </div>
+  <% end %>
+
+  <%= form_with url: passwords_path, class: "form" do |form| %>
+    <div class="form-field" style="margin-bottom: 1.5rem;">
+      <%= form.label :email_address, "Email address", class: "form-field__label" %>
+      <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", class: "form-field__input", placeholder: "you@example.com", value: params[:email_address] %>
+    </div>
+
+    <div class="form-actions">
+      <%= form.submit "Email reset instructions", class: "btn btn--primary" %>
+      <%= link_to "Back", new_session_path, class: "btn btn--ghost" %>
+    </div>
+  <% end %>
+</div>

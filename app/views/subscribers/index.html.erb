@@ -1,0 +1,26 @@
+<div class="page-header">
+  <h1 class="page-header__title"><%= t("subscribers.index.title", name: @student.first_name) %></h1>
+  <%= link_to t("subscribers.index.add"), new_student_subscriber_path(@student), class: "btn btn--primary" if authenticated? %>
+</div>
+
+<%= link_to t("subscribers.index.back_to_student"), @student, class: "btn btn--ghost" %>
+
+<div class="card students-card">
+  <% if @subscribers.any? %>
+    <ul class="students-list" id="subscribers">
+      <% @subscribers.each do |subscriber| %>
+        <li class="students-list__item">
+          <%= link_to subscriber_path(subscriber), class: "students-list__link" do %>
+            <span class="students-list__name"><%= subscriber.name.presence || subscriber.email %></span>
+            <span class="students-list__age"><%= subscriber.email %></span>
+          <% end %>
+          <% if authenticated? %>
+            <%= link_to t("subscribers.index.edit"), edit_subscriber_path(subscriber), class: "students-list__action" %>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="empty-state"><%= t("subscribers.index.empty") %> <%= link_to t("subscribers.index.add_first"), new_student_subscriber_path(@student), class: "empty-state__link" %>.</p>
+  <% end %>
+</div>

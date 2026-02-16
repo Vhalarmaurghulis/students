@@ -1,0 +1,32 @@
+<div class="form-card">
+  <h1 class="form-card__title">Sign in</h1>
+
+  <% if flash[:alert] %>
+    <div class="form-errors" role="alert">
+      <p class="form-errors__title"><%= flash[:alert] %></p>
+    </div>
+  <% end %>
+  <% if flash[:notice] %>
+    <div class="form-errors" style="background: #f0fdf4; border-color: #bbf7d0; color: #166534;" role="status">
+      <p class="form-errors__title"><%= flash[:notice] %></p>
+    </div>
+  <% end %>
+
+  <%= form_with url: session_path, class: "form" do |form| %>
+    <div class="form__grid">
+      <div class="form-field">
+        <%= form.label :email_address, "Email address", class: "form-field__label" %>
+        <%= form.email_field :email_address, class: "form-field__input", required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your email address", value: params[:email_address] %>
+      </div>
+      <div class="form-field">
+        <%= form.label :password, class: "form-field__label" %>
+        <%= form.password_field :password, class: "form-field__input", required: true, autocomplete: "current-password", placeholder: "Enter your password", maxlength: 72 %>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <%= form.submit "Sign in", class: "btn btn--primary" %>
+      <%= link_to "Forgot password?", new_password_path, class: "btn btn--ghost" %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,132 @@
+# Files in the config/locales directory are used for internationalization and
+# are automatically loaded by Rails. If you want to use locales other than
+# English, add the necessary files in this directory.
+#
+# To use the locales, use `I18n.t`:
+#
+#     I18n.t "hello"
+#
+# In views, this is aliased to just `t`:
+#
+#     <%= t("hello") %>
+#
+# To use a different locale, set it with `I18n.locale`:
+#
+#     I18n.locale = :es
+#
+# This would use the information in config/locales/es.yml.
+#
+# To learn more about the API, please read the Rails Internationalization guide
+# at https://guides.rubyonrails.org/i18n.html.
+#
+# Be aware that YAML interprets the following case-insensitive strings as
+# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
+# must be quoted to be interpreted as strings. For example:
+#
+#     en:
+#       "yes": yup
+#       enabled: "ON"
+
+en:
+  hello: "Hello world"
+
+  students:
+    index:
+      title: "Students"
+      new_student: "New Student"
+      edit: "Edit"
+      years: "years"
+      empty: "No students yet."
+      add_first: "Add the first one"
+    new:
+      title: "New Student"
+    edit:
+      title: "Edit Student"
+    show:
+      profile_picture: "Profile picture"
+      years_old: "years old"
+      time_in: "Time in"
+      time_out: "Time out"
+      time_in_notice: "Guardians notified that %{name} arrived."
+      time_out_notice: "Guardians notified that %{name} left."
+      no_guardians: "Add parents/guardians to send notifications."
+      parents_guardians:
+        zero: "Parents/Guardians (0)"
+        one: "Parents/Guardians (1)"
+        other: "Parents/Guardians (%{count})"
+      back: "Back"
+      edit: "Edit"
+      delete: "Delete"
+      delete_confirm: "Are you sure?"
+    form:
+      errors_prohibited:
+        one: "1 error prohibited this student from being saved:"
+        other: "%{count} errors prohibited this student from being saved:"
+      placeholder_first_name: "e.g. Maria"
+      placeholder_middle_name: "Optional"
+      placeholder_last_name: "e.g. Santos"
+      placeholder_age: "e.g. 18"
+      placeholder_grade_level: "e.g. 10"
+      cancel: "Cancel"
+
+  activerecord:
+    models:
+      student: "Student"
+      subscriber: "Parent/Guardian"
+    attributes:
+      student:
+        first_name: "First name"
+        middle_name: "Middle name"
+        last_name: "Last name"
+        age: "Age"
+        grade_level: "Grade level"
+        description: "Description"
+        featured_image: "Featured image"
+      subscriber:
+        name: "Name"
+        email: "Email"
+
+  sessions:
+    login: "Login"
+
+  student_mailer:
+    arrived:
+      subject: "%{name} arrived at school"
+      title: "%{name} arrived at school"
+      body: "Your child %{name} arrived at school at %{time}."
+    left:
+      subject: "%{name} left school"
+      title: "%{name} left school"
+      body: "Your child %{name} left school at %{time}."
+
+  subscribers:
+    index:
+      title: "Parents/Guardians for %{name}"
+      add: "Add Parent/Guardian"
+      back_to_student: "← Back to student"
+      empty: "No parents or guardians yet."
+      add_first: "Add the first one"
+      edit: "Edit"
+    new:
+      title: "Add Parent/Guardian for %{name}"
+    edit:
+      title: "Edit Parent/Guardian"
+    show:
+      student: "Student"
+      back: "Back"
+      edit: "Edit"
+      delete: "Delete"
+      delete_confirm: "Are you sure?"
+    form:
+      errors_prohibited:
+        one: "1 error prohibited this parent/guardian from being saved:"
+        other: "%{count} errors prohibited this parent/guardian from being saved:"
+      placeholder_name: "e.g. Jane Doe"
+      placeholder_email: "e.g. jane@example.com"
+      cancel: "Cancel"
+    create:
+      success: "Parent/guardian was added."
+    update:
+      success: "Parent/guardian was updated."
+    destroy:
+      success: "Parent/guardian was removed."

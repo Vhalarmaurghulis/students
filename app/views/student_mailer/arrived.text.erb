@@ -1,0 +1,3 @@
+<%= t("student_mailer.arrived.title", name: @student.first_name) %>
+
+<%= t("student_mailer.arrived.body", name: @student.first_name, time: l(@time, format: :long)) %>

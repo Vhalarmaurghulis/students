@@ -1,0 +1,39 @@
+<% cache [ @student, authenticated? ] do %>
+  <div class="show-card">
+    <% if @student.featured_image.attached? %>
+      <div class="show-card__body">
+        <%= image_tag @student.featured_image, alt: t("students.show.profile_picture"), class: "show-card__profile-picture" %>
+      </div>
+    <% end %>
+
+    <div class="show-card__header">
+      <h1 class="show-card__title">
+        <%= @student.first_name %>
+        <% if @student.middle_name.present? %>
+          <%= @student.middle_name %>
+        <% end %>
+        <%= @student.last_name %>
+      </h1>
+      <p class="show-card__meta"><%= @student.age %> <%= t("students.show.years_old") %></p>
+    </div>
+
+    <% if @student.description.present? %>
+      <div class="show-card__body trix-content">
+        <%= @student.description %>
+      </div>
+    <% end %>
+
+    <div class="show-card__actions">
+      <% if authenticated? %>
+        <%= button_to t("students.show.time_in"), time_in_student_path(@student), method: :post, class: "btn btn--primary" %>
+        <%= button_to t("students.show.time_out"), time_out_student_path(@student), method: :post, class: "btn btn--primary" %>
+      <% end %>
+      <%= link_to t("students.show.parents_guardians", count: @student.subscribers.count), student_subscribers_path(@student), class: "btn btn--ghost" %>
+      <%= link_to t("students.show.back"), students_path, class: "btn btn--ghost" %>
+      <% if authenticated? %>
+        <%= link_to t("students.show.edit"), edit_student_path(@student), class: "btn btn--primary" %>
+        <%= button_to t("students.show.delete"), @student, method: :delete, data: { turbo_confirm: t("students.show.delete_confirm") }, class: "btn btn--danger" %>
+      <% end %>
+    </div>
+  </div>
+<% end %>

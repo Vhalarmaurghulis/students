@@ -1,0 +1,101 @@
+es:
+  students:
+    index:
+      title: "Estudiantes"
+      new_student: "Nuevo estudiante"
+      edit: "Editar"
+      years: "años"
+      empty: "Aún no hay estudiantes."
+      add_first: "Añade el primero"
+    new:
+      title: "Nuevo estudiante"
+    edit:
+      title: "Editar estudiante"
+    show:
+      profile_picture: "Foto de perfil"
+      years_old: "años"
+      time_in: "Entrada"
+      time_out: "Salida"
+      time_in_notice: "Tutores notificados de que %{name} llegó."
+      time_out_notice: "Tutores notificados de que %{name} salió."
+      no_guardians: "Añade padres/tutores para enviar notificaciones."
+      parents_guardians:
+        zero: "Padres/Tutores (0)"
+        one: "Padres/Tutores (1)"
+        other: "Padres/Tutores (%{count})"
+      back: "Volver"
+      edit: "Editar"
+      delete: "Eliminar"
+      delete_confirm: "¿Estás seguro?"
+    form:
+      errors_prohibited:
+        one: "1 error impidió guardar este estudiante:"
+        other: "%{count} errores impidieron guardar este estudiante:"
+      placeholder_first_name: "ej. María"
+      placeholder_middle_name: "Opcional"
+      placeholder_last_name: "ej. Santos"
+      placeholder_age: "ej. 18"
+      placeholder_grade_level: "ej. 10"
+      cancel: "Cancelar"
+
+  activerecord:
+    models:
+      student: "Estudiante"
+      subscriber: "Padre/Tutor"
+    attributes:
+      student:
+        first_name: "Nombre"
+        middle_name: "Segundo nombre"
+        last_name: "Apellido"
+        age: "Edad"
+        grade_level: "Nivel de grado"
+        description: "Descripción"
+        featured_image: "Imagen destacada"
+      subscriber:
+        name: "Nombre"
+        email: "Correo electrónico"
+
+  sessions:
+    login: "Iniciar sesión"
+
+  student_mailer:
+    arrived:
+      subject: "%{name} llegó a la escuela"
+      title: "%{name} llegó a la escuela"
+      body: "Su hijo/a %{name} llegó a la escuela a las %{time}."
+    left:
+      subject: "%{name} salió de la escuela"
+      title: "%{name} salió de la escuela"
+      body: "Su hijo/a %{name} salió de la escuela a las %{time}."
+
+  subscribers:
+    index:
+      title: "Padres/Tutores de %{name}"
+      add: "Añadir padre/tutor"
+      back_to_student: "← Volver al estudiante"
+      empty: "Aún no hay padres o tutores."
+      add_first: "Añade el primero"
+      edit: "Editar"
+    new:
+      title: "Añadir padre/tutor de %{name}"
+    edit:
+      title: "Editar padre/tutor"
+    show:
+      student: "Estudiante"
+      back: "Volver"
+      edit: "Editar"
+      delete: "Eliminar"
+      delete_confirm: "¿Estás seguro?"
+    form:
+      errors_prohibited:
+        one: "1 error impidió guardar este padre/tutor:"
+        other: "%{count} errores impidieron guardar este padre/tutor:"
+      placeholder_name: "ej. María García"
+      placeholder_email: "ej. maria@ejemplo.com"
+      cancel: "Cancelar"
+    create:
+      success: "Padre/tutor añadido."
+    update:
+      success: "Padre/tutor actualizado."
+    destroy:
+      success: "Padre/tutor eliminado."
